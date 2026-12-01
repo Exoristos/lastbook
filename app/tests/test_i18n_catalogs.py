@@ -309,6 +309,52 @@ class TurkishWording(unittest.TestCase):
         self.assertEqual(informal, [])
         self.assertIn('seçin', self.tr['setup.chooseIntro'])
 
+    def test_formal_imperatives(self):
+        # Action labels use the same formal "siz" address as the sentences.
+        formal = {
+            'nav.skip': 'İçeriğe geçin',
+            'nav.sidebarToggle': 'Kenar çubuğunu gösterin veya gizleyin',
+            'nav.goToVideos': 'Videolara gidin',
+            'nav.backToChat': 'Sohbete dönün',
+            'nav.backToPage': 'Sayfaya dönün',
+            'nav.scrollLeft': 'Sola kaydırın',
+            'nav.scrollRight': 'Sağa kaydırın',
+            'nav.contribute': 'Katkıda bulunun',
+            'contribute.copy': 'İstemi kopyalayın',
+            'contribute.github': 'GitHub’ı açın',
+            'search.library': 'Kitaplıkta arayın',
+            'search.label': 'Arayın',
+            'search.go': 'Gidin',
+            'search.filter': 'Filtreleyin',
+            'setup.back': 'Kitaplığa dönün',
+            'setup.changeLibrary': 'Kitaplığı değiştirin',
+            'setup.copyTitle': 'Başkası için kopyalama',
+            'language.save': 'Dili kaydedin',
+            'setup.useFound': 'Elinizdeki dosyayı kullanın',
+            'setup.skipAddresses': 'Sokak adresi araması yok — şimdilik atlayın',
+            'setup.skipMap': 'Yerel harita yok — şimdilik atlayın',
+            'setup.install': 'İndirin ve kurun',
+            'setup.installUpdate': 'Güncellemeyi indirin ve kurun',
+            'setup.change': 'Değiştirin…',
+            'setup.choose': 'Seçin…',
+            'setup.updateLibrary': '{library} kitaplığını güncelleyin',
+            'setup.getLibrary': '{library} kitaplığını edinin',
+            'setup.remove': 'Kaldırın',
+            'setup.keep': 'Saklayın',
+            'setup.add': 'Ekleyin',
+            'setup.chooseRegionButton': 'Bölge seçin',
+            'setup.addAddresses': 'Adres araması ekleyin',
+            'setup.delete': 'Silin',
+            'setup.deleteOld': 'Silin',
+            'setup.checkNow': 'Şimdi kontrol edin',
+            'setup.copyToDrive': 'Sürücüye kopyalayın…',
+            'setup.repair': 'Kontrol edin ve onarın',
+            'setup.otherLibrary': 'Başka bir kitaplık klasörü açın',
+            'setup.notifyUpdates': 'Uygulama güncellemelerini bana bildirin',
+        }
+        present = {key: value for key, value in formal.items() if key in self.tr}
+        self.assertEqual({key: self.tr[key] for key in present}, present)
+
     def test_setup_and_settings_are_different_words(self):
         self.assertEqual(self.tr['nav.settings'], 'Ayarlar')
         self.assertEqual(self.tr['setup.title'], 'Lastbook’u kurun')
