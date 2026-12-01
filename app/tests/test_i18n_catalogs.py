@@ -118,7 +118,7 @@ class FallbackWording(unittest.TestCase):
         en = json.loads((ROOT / 'translations' / 'desktop' / 'en.json').read_text(encoding='utf-8'))
         text = en['language.unavailable']
         self.assertEqual(text, 'The saved language is unavailable. Lastbook is using English.')
-        for name in ('Spanish', 'German', 'Chinese', 'Dutch', 'español', 'Deutsch', '中文', 'Nederlands'):
+        for name in ('Spanish', 'German', 'Chinese', 'Dutch', 'Turkish', 'español', 'Deutsch', '中文', 'Nederlands', 'Türkçe'):
             self.assertNotIn(name, text)
 
 
@@ -290,4 +290,47 @@ class VietnameseWording(unittest.TestCase):
     def test_no_message_is_left_in_english(self):
         # "Video" is the everyday Vietnamese word too.
         same = {key for key in self.vi if self.vi[key] == self.en[key]}
+        self.assertLessEqual(same, {'nav.video'})
+
+
+class TurkishWording(unittest.TestCase):
+    """The tr catalogue keeps the conventions in docs/i18n.md#turkish-tr: formal "siz" throughout, and different words for
+    Setup (Kurulum) and Settings (Ayarlar)."""
+
+    @classmethod
+    def setUpClass(cls):
+        load = lambda name: json.loads((ROOT / 'translations' / 'desktop' / name).read_text(encoding='utf-8'))
+        cls.en, cls.tr = load('en.json'), load('tr.json')
+
+    def test_formal_address_only(self):
+        import re
+        everything = ' '.join(self.tr.values())
+        informal = re.findall(r'\b(sen|sana|seni|senin|senden|sende)\b', everything, flags=re.IGNORECASE)
+        self.assertEqual(informal, [])
+        self.assertIn('seçin', self.tr['setup.chooseIntro'])
+
+    def test_setup_and_settings_are_different_words(self):
+        self.assertEqual(self.tr['nav.settings'], 'Ayarlar')
+        self.assertEqual(self.tr['setup.title'], 'Lastbook’u kurun')
+        self.assertNotIn('Ayarlar', self.tr['setup.title'])
+        # Where a sentence names both screens, it names both.
+        self.assertIn('Kurulum', self.tr['language.preview'])
+        self.assertIn('Ayarlar', self.tr['language.preview'])
+
+    def test_covers_the_whole_english_catalogue(self):
+        self.assertEqual(set(self.tr), set(self.en))
+
+    def test_everyday_words_and_formatting(self):
+        self.assertIn('Bu bilgisayar', self.tr['setup.loading'])
+        self.assertIn('bölge', self.tr['setup.chooseIntro'])            # not "eyalet" or "il": any region
+        self.assertIn('çevrimdışı', self.tr['setup.chooseIntro'])
+        self.assertEqual(self.tr['setup.settingsTitle'], 'Kitaplık ve yerel yapay zekâ')
+        everything = ' '.join(self.tr.values())
+        self.assertNotIn('...', everything)
+        self.assertTrue(self.tr['language.saving'].endswith('…'))
+        self.assertEqual(self.tr['language.unavailable'], 'Kaydedilen dil kullanılamıyor. Lastbook İngilizce kullanıyor.')
+
+    def test_no_message_is_left_in_english(self):
+        # "Video" is the everyday Turkish word too.
+        same = {key for key in self.tr if self.tr[key] == self.en[key]}
         self.assertLessEqual(same, {'nav.video'})
