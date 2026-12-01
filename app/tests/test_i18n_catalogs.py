@@ -330,6 +330,15 @@ class TurkishWording(unittest.TestCase):
         self.assertTrue(self.tr['language.saving'].endswith('…'))
         self.assertEqual(self.tr['language.unavailable'], 'Kaydedilen dil kullanılamıyor. Lastbook İngilizce kullanıyor.')
 
+    def test_expanded_setup_and_settings_labels(self):
+        self.assertEqual(self.tr['appearance.label'], 'Görünüm')
+        self.assertEqual(self.tr['setup.localAi'], 'Yerel yapay zekâ')
+        self.assertIn('bölge', self.tr['setup.chooseRegionHint'])
+        self.assertIn('çevrimdışı', self.tr['setup.mapAbout'].lower())
+        self.assertEqual(self.tr['setup.install'], 'İndir ve kur')
+        self.assertEqual(self.tr['setup.notifyUpdatesHint'],
+                         'Lastbook, uygulama açık ve çevrimiçi olduğunda günde bir kez kontrol eder.')
+
     def test_no_message_is_left_in_english(self):
         # "Video" is the everyday Turkish word too.
         same = {key for key in self.tr if self.tr[key] == self.en[key]}
