@@ -324,7 +324,6 @@ class TurkishWording(unittest.TestCase):
             'contribute.github': 'GitHub’ı açın',
             'search.library': 'Kitaplıkta arayın',
             'search.label': 'Arayın',
-            'search.go': 'Gidin',
             'search.filter': 'Filtreleyin',
             'setup.back': 'Kitaplığa dönün',
             'setup.changeLibrary': 'Kitaplığı değiştirin',
@@ -354,6 +353,9 @@ class TurkishWording(unittest.TestCase):
         }
         present = {key: value for key, value in formal.items() if key in self.tr}
         self.assertEqual({key: self.tr[key] for key in present}, present)
+        # The search submit keeps the conventional "Ara"; the formal "Gidin" would read as navigation.
+        self.assertEqual(self.tr['search.go'], 'Ara')
+        self.assertEqual(self.tr['nav.saved'], 'Kaydedilenler')   # the saved page's name, not the status
 
     def test_setup_and_settings_are_different_words(self):
         self.assertEqual(self.tr['nav.settings'], 'Ayarlar')
